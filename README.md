@@ -325,10 +325,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- 📧 Email: support@quicsync.dev
-- 💬 Discord: [QuicSync Community](https://discord.gg/quicsync)
-- 🐛 Issues: [GitHub Issues](https://github.com/yourusername/quicsync/issues)
-- 📖 Wiki: [Documentation](https://github.com/yourusername/quicsync/wiki)
+- 📧 Email: sayeed4782@gmail.com
 
 ---
 
