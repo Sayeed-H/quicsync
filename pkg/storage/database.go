@@ -9,8 +9,8 @@ import (
 	_ "github.com/lib/pq"
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/sirupsen/logrus"
-	"github.com/yourusername/quicsync/pkg/config"
-	"github.com/yourusername/quicsync/pkg/types"
+	"github.com/sayeed-h/quicsync/pkg/config"
+	"github.com/sayeed-h/quicsync/pkg/types"
 )
 
 type Database struct {

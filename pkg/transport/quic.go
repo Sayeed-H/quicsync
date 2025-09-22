@@ -18,8 +18,8 @@ import (
 
 	"github.com/quic-go/quic-go"
 	"github.com/sirupsen/logrus"
-	"github.com/Sayeed-H/quicsync/pkg/config"
-	"github.com/Sayeed-H/quicsync/pkg/types"
+	"github.com/sayeed-h/quicsync/pkg/config"
+	"github.com/sayeed-h/quicsync/pkg/types"
 )
 
 type QUICServer struct {

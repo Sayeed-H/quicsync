@@ -10,9 +10,9 @@ import (
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
-	"github.com/Sayeed-H/quicsync/pkg/config"
-	"github.com/Sayeed-H/quicsync/pkg/messaging"
-	"github.com/Sayeed-H/quicsync/pkg/transport"
+	"github.com/sayeed-h/quicsync/pkg/config"
+	"github.com/sayeed-h/quicsync/pkg/messaging"
+	"github.com/sayeed-h/quicsync/pkg/transport"
 )
 
 var (
