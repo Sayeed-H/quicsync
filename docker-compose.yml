@@ -1,0 +1,118 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # NATS Server
+  nats:
+    image: nats:2.9
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    command: ["--http_port", "8222", "--jetstream"]
+    volumes:
+      - nats-data:/data
+
+  # PostgreSQL Primary (US East)
+  postgres-us-east:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_INITDB_ARGS: "--wal-level=logical"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-us-data:/var/lib/postgresql/data
+      - ./examples/sql:/docker-entrypoint-initdb.d
+
+  # PostgreSQL Secondary (EU West)
+  postgres-eu-west:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_INITDB_ARGS: "--wal-level=logical"
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-eu-data:/var/lib/postgresql/data
+      - ./examples/sql:/docker-entrypoint-initdb.d
+
+  # PostgreSQL Secondary (Asia Pacific)
+  postgres-ap-south:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_INITDB_ARGS: "--wal-level=logical"
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-ap-data:/var/lib/postgresql/data
+      - ./examples/sql:/docker-entrypoint-initdb.d
+
+  # QuicSync Agent - US East
+  quicsync-us-east:
+    build: .
+    environment:
+      - REGION=us-east-1
+      - NODE_ID=node-us-east-001
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./config:/app/config
+    depends_on:
+      - nats
+      - postgres-us-east
+    command: ["./quicsync-agent", "--config", "/app/config/us-east.yaml"]
+
+  # QuicSync Agent - EU West  
+  quicsync-eu-west:
+    build: .
+    environment:
+      - REGION=eu-west-1
+      - NODE_ID=node-eu-west-001
+    ports:
+      - "8444:8443"
+    volumes:
+      - ./config:/app/config
+    depends_on:
+      - nats
+      - postgres-eu-west
+    command: ["./quicsync-agent", "--config", "/app/config/eu-west.yaml"]
+
+  # QuicSync Agent - AP South
+  quicsync-ap-south:
+    build: .
+    environment:
+      - REGION=ap-south-1
+      - NODE_ID=node-ap-south-001
+    ports:
+      - "8445:8443"
+    volumes:
+      - ./config:/app/config
+    depends_on:
+      - nats
+      - postgres-ap-south
+    command: ["./quicsync-agent", "--config", "/app/config/ap-south.yaml"]
+
+  # Admin Dashboard
+  quicsync-admin:
+    build: 
+      context: .
+      target: admin
+    ports:
+      - "3000:3000"
+    environment:
+      - NATS_URL=nats://nats:4222
+    depends_on:
+      - nats
+
+volumes:
+  nats-data:
+  postgres-us-data:
+  postgres-eu-data:
+  postgres-ap-data:

@@ -1,0 +1,35 @@
+# config/config.yaml
+region: "us-east-1"
+node_id: "node-001"
+
+database:
+  driver: "postgres"
+  host: "localhost"
+  port: 5432
+  database: "testdb"
+  username: "postgres"
+  password: "password"
+  ssl_mode: "disable"
+
+nats:
+  urls: ["nats://localhost:4222"]
+  subject_prefix: "quicsync"
+  username: ""
+  password: ""
+  token: ""
+
+quic:
+  listen_addr: "0.0.0.0:8443"
+  cert_file: ""
+  key_file: ""
+  max_stream_count: 100
+  keep_alive: "30s"
+  handshake_timeout: "10s"
+
+replication:
+  mode: "primary"
+  batch_size: 100
+  batch_timeout: "5s"
+  conflict_policy: "lww"
+  health_interval: "30s"
+  tables: ["users", "orders", "products"]
